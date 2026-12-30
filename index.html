@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="default">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ludo — Jogo de Tabuleiro Online</title>
+  <meta name="description" content="Jogo clássico de Ludo online em HTML5 com suporte a temas personalizáveis, modo local para 2 a 4 jogadores e bots." />
+  <link rel="stylesheet" href="css/themes/default.css" id="theme-default-css" />
+  <link rel="stylesheet" href="css/themes/alien.css" id="theme-alien-css" />
+  <link rel="stylesheet" href="css/themes/ww2.css" id="theme-ww2-css" />
+  <link rel="stylesheet" href="css/base.css" />
+</head>
+<body>
+  <!-- Camada de Ambientação (100% personalizável por tema) -->
+  <div class="env-layer" aria-hidden="true">
+    <div class="env-surface"></div>
+    <div class="env-grain"></div>
+    <div class="env-spotlight"></div>
+    <div class="env-leaf-shadow env-leaf-tl"></div>
+    <div class="env-leaf-shadow env-leaf-bl"></div>
+
+    <!-- Adereços sutis sobre a mesa (ocultos em telas pequenas) -->
+    <div class="env-props">
+      <!-- Porta-copos + Xícara com vapor suave -->
+      <div class="env-prop prop-coaster">
+        <div class="prop-mug">
+          <div class="mug-handle"></div>
+          <div class="mug-rim">
+            <div class="mug-coffee"></div>
+          </div>
+          <span class="mug-steam s1"></span>
+          <span class="mug-steam s2"></span>
+          <span class="mug-steam s3"></span>
+        </div>
+      </div>
+
+      <!-- Dado decorativo extra apoiado na mesa -->
+      <div class="env-prop prop-spare-die die-a">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="env-prop prop-spare-die die-b">
+        <span></span><span></span><span></span>
+      </div>
+
+      <!-- Folhas decorativas fora do tabuleiro -->
+      <div class="env-prop prop-plant">
+        <span class="leaf l1"></span>
+        <span class="leaf l2"></span>
+        <span class="leaf l3"></span>
+        <span class="leaf l4"></span>
+      </div>
+    </div>
+
+    <!-- Partículas sutis de luz flutuando no ambiente -->
+    <div class="env-particles">
+      <span style="--px:12%; --py:24%; --pd:9s; --pdelay:0s;"></span>
+      <span style="--px:24%; --py:68%; --pd:11s; --pdelay:1.5s;"></span>
+      <span style="--px:38%; --py:18%; --pd:10s; --pdelay:3s;"></span>
+      <span style="--px:52%; --py:78%; --pd:13s; --pdelay:0.8s;"></span>
+      <span style="--px:64%; --py:28%; --pd:9.5s; --pdelay:2.2s;"></span>
+      <span style="--px:18%; --py:86%; --pd:12s; --pdelay:4s;"></span>
+      <span style="--px:46%; --py:44%; --pd:14s; --pdelay:2.8s;"></span>
+    </div>
+
+    <div class="env-vignette"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Cabeçalho -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="bm-red"></span>
+          <span class="bm-green"></span>
+          <span class="bm-blue"></span>
+          <span class="bm-yellow"></span>
+        </div>
+        <div class="brand-text">
+          <h1>LUDO</h1>
+          <span class="brand-theme-label" id="current-theme-label">Clássico</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <label class="theme-picker-inline" for="header-theme-select" title="Trocar tema visual">
+          <span class="picker-icon" aria-hidden="true">🎨</span>
+          <select id="header-theme-select" aria-label="Selecionar tema"></select>
+        </label>
+        <button type="button" class="btn btn-icon" id="btn-sound" title="Ativar/Desativar sons" aria-label="Ativar ou desativar sons">
+          <span id="sound-icon">🔊</span>
+        </button>
+        <button type="button" class="btn btn-icon" id="btn-rules" title="Regras do jogo" aria-label="Ver regras do jogo">
+          <span>❓</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-new-game">
+          Nova Partida
+        </button>
+      </div>
+    </header>
+
+    <!-- Área Principal -->
+    <main class="arena">
+      <!-- Tabuleiro -->
+      <section class="board-stage" aria-label="Tabuleiro de Ludo">
+        <div class="camera-bar is-3d" id="camera-bar" aria-label="Controles de câmera 3D">
+          <button type="button" class="cam-btn cam-toggle is-active" id="btn-toggle-3d" title="Alternar visão 3D / 2D">3D</button>
+          <div class="cam-extras" aria-label="Ajustes da câmera 3D">
+            <span class="cam-divider" aria-hidden="true"></span>
+            <button type="button" class="cam-btn" id="btn-rot-left" title="Girar tabuleiro para a esquerda">↺</button>
+            <button type="button" class="cam-btn" id="btn-rot-right" title="Girar tabuleiro para a direita">↻</button>
+            <span class="cam-divider" aria-hidden="true"></span>
+            <label class="cam-tilt" for="cam-tilt-range" title="Inclinação da câmera 3D">
+              <span>Ângulo</span>
+              <input type="range" id="cam-tilt-range" min="0" max="62" value="44" />
+            </label>
+            <button type="button" class="cam-btn" id="btn-cam-reset" title="Resetar câmera">Reset</button>
+          </div>
+        </div>
+
+        <div class="board-viewport is-3d" id="board-viewport">
+          <div class="board-shadow-3d" aria-hidden="true"></div>
+          <div class="board-scene" id="board-scene">
+            <div class="board-frame">
+              <!-- Faces laterais 3D da moldura do tabuleiro -->
+              <div class="slab-face slab-front" aria-hidden="true"></div>
+              <div class="slab-face slab-back" aria-hidden="true"></div>
+              <div class="slab-face slab-left" aria-hidden="true"></div>
+              <div class="slab-face slab-right" aria-hidden="true"></div>
+
+              <div class="board" id="board">
+                <!-- Grid 15x15 gerado dinamicamente por js/renderer.js -->
+                <div class="board-grid" id="board-grid"></div>
+                <!-- Camada de peões para animações 3D suaves -->
+                <div class="pieces-layer" id="pieces-layer"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Painel Lateral (3 Cards Separados) -->
+      <aside class="hud-panel" aria-label="Controles da partida">
+        <!-- Card 1: Vez + Dado -->
+        <div class="panel-card hud-turn-card turn-card" id="turn-card">
+          <div class="turn-header">
+            <span class="turn-dot" id="turn-dot"></span>
+            <div class="turn-info">
+              <span class="turn-kicker">Vez de</span>
+              <strong class="turn-player-name" id="turn-player-name">—</strong>
+            </div>
+            <span class="turn-timer" id="turn-timer" title="Tempo restante da jogada">⏱ —</span>
+            <span class="turn-badge" id="turn-badge"></span>
+          </div>
+
+          <div class="turn-timer-track" id="turn-timer-track" aria-hidden="true">
+            <span class="turn-timer-fill" id="turn-timer-fill" style="width: 0%"></span>
+          </div>
+
+          <div class="dice-area">
+            <button type="button" class="dice-btn" id="btn-roll-dice" aria-label="Rolar o dado" disabled>
+              <span class="dice" id="dice-face" data-value="1">
+                <span class="pip p1"></span>
+                <span class="pip p2"></span>
+                <span class="pip p3"></span>
+                <span class="pip p4"></span>
+                <span class="pip p5"></span>
+                <span class="pip p6"></span>
+                <span class="pip p7"></span>
+                <span class="pip p8"></span>
+                <span class="pip p9"></span>
+              </span>
+            </button>
+            <div class="dice-meta">
+              <button type="button" class="btn btn-primary btn-roll-text" id="btn-roll-label" disabled>
+                🎲 Rolar Dado
+              </button>
+              <span class="dice-hint" id="dice-hint">ou pressione <kbd>Espaço</kbd></span>
+            </div>
+          </div>
+
+          <p class="turn-status" id="turn-status">Pronto para jogar.</p>
+        </div>
+
+        <!-- Card 2: Jogadores -->
+        <div class="panel-card hud-players-card">
+          <div class="section-head">
+            <h2 class="panel-title">Jogadores</h2>
+            <span class="section-meta" id="players-count-meta">4 Jogadores</span>
+          </div>
+          <div class="players-list" id="players-list"></div>
+        </div>
+
+        <!-- Card 3: Últimas Jogadas -->
+        <div class="panel-card hud-history-card">
+          <div class="section-head">
+            <h2 class="panel-title">Últimas Jogadas</h2>
+            <span class="section-meta" id="log-count-meta">5 recentes</span>
+          </div>
+          <ul class="move-log" id="move-log">
+            <li class="log-empty">Boa sorte!</li>
+          </ul>
+          <button type="button" class="log-expand-link" id="btn-toggle-log" hidden>
+            Ver histórico completo ⌄
+          </button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Toast de Notificações -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Tela Inicial Limpa (Estilo Cartão Central) -->
+  <div class="modal-backdrop" id="setup-modal" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+    <div class="modal-card hero-card">
+      <div class="hero-grid">
+        <!-- Coluna Esquerda: Marca / Visual -->
+        <div class="hero-left">
+          <div class="hero-emblem" aria-hidden="true">
+            <span class="he-red"></span>
+            <span class="he-green"></span>
+            <span class="he-blue"></span>
+            <span class="he-yellow"></span>
+            <span class="he-center">★</span>
+          </div>
+          <h2 id="setup-title" class="hero-title">LUDO</h2>
+          <p class="hero-tagline" id="hero-tagline">Clássico 3D</p>
+        </div>
+
+        <!-- Coluna Direita: Ações Principais -->
+        <div class="hero-right">
+          <div class="hero-field">
+            <label class="hero-label" for="online-host-name">Seu nome</label>
+            <input type="text" class="hero-input" id="online-host-name" maxlength="16" placeholder="Digite seu nome" />
+          </div>
+
+          <div class="hero-field">
+            <span class="hero-label">Tema</span>
+            <div class="hero-themes" id="setup-theme-cards" aria-label="Escolha o tema"></div>
+          </div>
+
+          <!-- Ações Rápidas -->
+          <div class="hero-actions" id="hero-actions">
+            <button type="button" class="hero-btn hero-btn-green" id="btn-quick-play">
+              Jogar vs Bots
+            </button>
+            <button type="button" class="hero-btn hero-btn-red" id="btn-create-room">
+              Criar sala online
+            </button>
+            <div class="hero-join-row">
+              <input type="text" class="hero-input hero-code-input" id="online-room-input" maxlength="12" placeholder="Código" />
+              <button type="button" class="hero-btn hero-btn-light" id="btn-join-room">Entrar</button>
+            </div>
+            <button type="button" class="hero-btn hero-btn-outline" id="btn-toggle-more">
+              Mais opções (Local / Regras)
+            </button>
+            <button type="button" class="hero-btn hero-btn-outline" id="btn-cancel-setup" hidden>
+              Voltar para a partida
+            </button>
+          </div>
+
+          <!-- Lobby Online Limpo (aparece só quando criar/entrar em sala) -->
+          <div class="online-lobby" id="online-lobby" hidden>
+            <div class="lobby-header">
+              <div>
+                <span class="lobby-kicker">Código da sala</span>
+                <strong class="lobby-code" id="lobby-room-code">—</strong>
+              </div>
+              <div class="lobby-actions">
+                <button type="button" class="chip-btn" id="btn-copy-link">Copiar link</button>
+                <button type="button" class="chip-btn" id="btn-copy-code">Código</button>
+                <button type="button" class="chip-btn" id="btn-leave-room">Sair</button>
+              </div>
+            </div>
+            <p class="lobby-status" id="lobby-status">Conectando...</p>
+            <ul class="lobby-players" id="lobby-players"></ul>
+            <button type="button" class="hero-btn hero-btn-green" id="btn-start-online">
+              Começar com robôs
+            </button>
+          </div>
+
+          <!-- Opções Avançadas (Local 2-4 jogadores / Regras) — recolhido por padrão -->
+          <div class="more-options-panel" id="more-options-panel" hidden>
+            <div class="setup-label-row">
+              <span class="hero-label">Jogadores locais</span>
+              <div class="quick-presets">
+                <button type="button" class="chip-btn" data-preset="solo">1+3 Bots</button>
+                <button type="button" class="chip-btn" data-preset="duo">2</button>
+                <button type="button" class="chip-btn" data-preset="quad">4</button>
+              </div>
+            </div>
+            <div class="setup-players-grid" id="setup-players-grid"></div>
+            <div class="setup-options">
+              <label class="toggle-option">
+                <input type="checkbox" id="opt-triple-six" checked />
+                <span>Regra dos 3 seis seguidos</span>
+              </label>
+              <label class="toggle-option">
+                <input type="checkbox" id="opt-auto-move" checked />
+                <span>Mover automático com 1 jogada</span>
+              </label>
+            </div>
+            <button type="button" class="hero-btn hero-btn-green" id="btn-start-game">
+              Iniciar partida local
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Regras -->
+  <div class="modal-backdrop" id="rules-modal" role="dialog" aria-modal="true" aria-labelledby="rules-title" hidden>
+    <div class="modal-card modal-rules">
+      <div class="modal-header">
+        <h2 id="rules-title">Regras do Ludo</h2>
+        <button type="button" class="btn btn-icon" data-close-modal="rules-modal" aria-label="Fechar regras">✕</button>
+      </div>
+      <div class="modal-body rules-content">
+        <ul>
+          <li><strong>Objetivo:</strong> levar seus 4 peões da base até o centro do tabuleiro.</li>
+          <li><strong>Sair da base:</strong> é necessário tirar <strong>6</strong> no dado para colocar um peão na casa inicial.</li>
+          <li><strong>Turno extra:</strong> você joga novamente ao tirar <strong>6</strong>, capturar um peão adversário ou levar um peão ao centro.</li>
+          <li><strong>Capturas:</strong> cair sobre um peão adversário fora de uma casa segura envia-o de volta para a base dele.</li>
+          <li><strong>Casas seguras (★ e saídas):</strong> peões nessas casas não podem ser capturados.</li>
+          <li><strong>Chegada exata:</strong> para entrar no centro, é preciso tirar no dado o número exato de casas restantes.</li>
+          <li><strong>3 seis seguidos:</strong> quando ativada, tirar 6 três vezes seguidas encerra o turno automaticamente.</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-close-modal="rules-modal">Entendi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Vitória -->
+  <div class="modal-backdrop" id="victory-modal" role="dialog" aria-modal="true" aria-labelledby="victory-title" hidden>
+    <div class="modal-card modal-victory">
+      <div class="victory-trophy" aria-hidden="true">🏆</div>
+      <h2 id="victory-title">Fim de Jogo!</h2>
+      <p class="victory-subtitle" id="victory-subtitle"></p>
+      <ol class="victory-ranking" id="victory-ranking"></ol>
+      <div class="modal-footer victory-actions">
+        <button type="button" class="btn btn-secondary" id="btn-victory-config">Configurar Nova</button>
+        <button type="button" class="btn btn-primary btn-lg" id="btn-victory-rematch">Jogar Novamente</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PeerJS (Multiplayer P2P sem backend próprio) -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <!-- Scripts ordenados (compatível com file:// e servidores estáticos online) -->
+  <script src="js/themes.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/board-map.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/multiplayer.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

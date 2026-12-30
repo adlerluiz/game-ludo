@@ -1,0 +1,407 @@
+/* ==========================================================================
+   Tema: Guerra Mundial (Sala de Comando Tática & Mapa Vintage)
+   ========================================================================== */
+
+[data-theme="ww2"] {
+  /* Tipografia */
+  --font-display: "Georgia", "Times New Roman", "Trebuchet MS", serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Ambiente e painéis */
+  --bg-page: radial-gradient(circle at 22% 14%, #3c3a2b 0%, #242318 55%, #16150e 100%);
+  --bg-topbar: rgba(212, 184, 122, 0.08);
+  --border-topbar: rgba(196, 168, 108, 0.28);
+  --bg-panel: rgba(34, 32, 22, 0.8);
+  --bg-panel-solid: #232218;
+  --border-panel: rgba(196, 168, 108, 0.28);
+  --bg-input: rgba(18, 18, 12, 0.72);
+  --border-input: rgba(196, 168, 108, 0.34);
+
+  /* Textos */
+  --text-primary: #f5eedc;
+  --text-secondary: #d7ccb2;
+  --text-muted: #a69b7f;
+  --text-on-accent: #1c1910;
+
+  /* Acento da UI (Latão militar) */
+  --accent: #c89d46;
+  --accent-hover: #ddb45e;
+  --accent-contrast: #1a160c;
+
+  /* Moldura e superfície do tabuleiro 3D */
+  --bg-board-frame: linear-gradient(145deg, #4b4734 0%, #333022 52%, #222016 100%);
+  --border-board-frame: #18170f;
+  --shadow-board-frame: 0 26px 64px rgba(0, 0, 0, 0.68), inset 0 2px 3px rgba(216, 198, 152, 0.22);
+  --board-edge-front: linear-gradient(180deg, #353222 0%, #222015 58%, #15140c 100%);
+  --board-edge-side: linear-gradient(180deg, #2b291c 0%, #1b1a11 65%, #11100a 100%);
+  --board-edge-back: linear-gradient(180deg, #242217 0%, #14130b 100%);
+  --board-ground-shadow: rgba(0, 0, 0, 0.68);
+  --bg-board: #d8cda8;
+  --bg-cell: #e5dcc0;
+  --bg-cell-alt: #dbd0b0;
+  --border-cell: #9e916f;
+  --bg-yard-slot-frame: #e9e0c5;
+  --shadow-yard-inner: inset 0 2px 9px rgba(28, 24, 14, 0.26);
+
+  /* Formas */
+  --board-radius: 10px;
+  --board-inner-radius: 4px;
+  --cell-radius: 1px;
+  --piece-radius: 50%;
+  --panel-radius: 10px;
+
+  /* Centro e casas seguras */
+  --center-bg: #cfc39c;
+  --center-stroke: #8c7e5b;
+  --center-badge-bg: #2e2b1d;
+  --center-badge-text: #e2be68;
+  --safe-star-color: #6b5320;
+  --safe-bg: #d9c998;
+
+  /* Dado (Osso envelhecido) */
+  --dice-bg: linear-gradient(145deg, #efe6cc 0%, #cfc19b 100%);
+  --dice-border: #8c7c57;
+  --dice-pip: #231f14;
+  --dice-shadow: 0 10px 20px rgba(0, 0, 0, 0.45), inset 0 2px 2px rgba(255, 250, 232, 0.72);
+
+  /* Destaque de jogadas válidas */
+  --highlight-glow: #ddb45e;
+  --highlight-ring: #fff9e6;
+
+  /* Esquadrão 1: Artilharia (Carmesim Tático) */
+  --p-red: #b91c1c;
+  --p-red-light: #e06c6c;
+  --p-red-dark: #7f1d1d;
+  --p-red-yard: #991b1b;
+  --p-red-track: #b91c1c;
+  --p-red-soft: rgba(185, 28, 28, 0.22);
+  --p-red-piece-text: #fdf2f2;
+
+  /* Esquadrão 2: Infantaria (Verde Oliva) */
+  --p-green: #4d7c0f;
+  --p-green-light: #a3be67;
+  --p-green-dark: #2c4709;
+  --p-green-yard: #3f6212;
+  --p-green-track: #4d7c0f;
+  --p-green-soft: rgba(77, 124, 15, 0.24);
+  --p-green-piece-text: #f7fee7;
+
+  /* Esquadrão 3: Deserto (Ouro Cáqui) */
+  --p-yellow: #b45309;
+  --p-yellow-light: #e2b462;
+  --p-yellow-dark: #78350f;
+  --p-yellow-yard: #a16207;
+  --p-yellow-track: #c4841d;
+  --p-yellow-soft: rgba(180, 83, 9, 0.22);
+  --p-yellow-piece-text: #fffbeb;
+
+  /* Esquadrão 4: Marinha (Azul Naval) */
+  --p-blue: #1e3a8a;
+  --p-blue-light: #6d8fd8;
+  --p-blue-dark: #172554;
+  --p-blue-yard: #1e40af;
+  --p-blue-track: #1d4ed8;
+  --p-blue-soft: rgba(30, 58, 138, 0.24);
+  --p-blue-piece-text: #eff6ff;
+
+  /* Textura metálica/rebitada da moldura */
+  --board-frame-pattern: repeating-linear-gradient(
+    90deg,
+    rgba(255, 240, 200, 0.03) 0px,
+    rgba(255, 240, 200, 0.03) 2px,
+    transparent 2px,
+    transparent 18px
+  );
+
+  /* Ambientação da sala de comando / mapa topográfico */
+  --env-table-bg: linear-gradient(155deg, #3c3525 0%, #262218 48%, #16130c 100%);
+  --env-wood-grain:
+    linear-gradient(rgba(210, 190, 136, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(210, 190, 136, 0.055) 1px, transparent 1px);
+  --env-spotlight: radial-gradient(ellipse 68% 62% at 42% 48%, rgba(235, 198, 118, 0.24) 0%, rgba(176, 138, 68, 0.09) 46%, transparent 74%);
+  --env-vignette: radial-gradient(ellipse at 45% 50%, transparent 44%, rgba(8, 7, 4, 0.78) 100%);
+  --env-particle-color: rgba(235, 210, 148, 0.5);
+  --env-props-opacity: 0.9;
+  --env-coaster-bg: #1e1d14;
+  --env-coaster-ring: #6b6344;
+  --env-mug-bg: linear-gradient(145deg, #6b724e 0%, #434930 100%);
+  --env-mug-liquid: radial-gradient(circle at 40% 35%, #4a2e1a 0%, #1d1007 80%);
+  --env-leaf-color: #364526;
+  --env-leaf-light: #556b3a;
+}
+
+/* Ajustes finos da grade tática e caneca militar */
+[data-theme="ww2"] .env-grain {
+  background-size: 64px 64px;
+}
+
+[data-theme="ww2"] .mug-rim {
+  background: #555c3d;
+}
+
+[data-theme="ww2"] .mug-handle {
+  border-color: #4f5638;
+}
+
+/* ==========================================================================
+   TRANSFORMAÇÃO COMPLETA DO TABULEIRO E DOS PINOS 3D — GUERRA MUNDIAL
+   ========================================================================== */
+
+/* Moldura militar de aço/madeira com cantoneiras de latão */
+[data-theme="ww2"] .board-frame {
+  border-radius: 8px;
+  border: 3px solid #6b582e;
+  box-shadow:
+    0 28px 66px rgba(0, 0, 0, 0.78),
+    inset 0 0 0 2px rgba(214, 186, 118, 0.28),
+    inset 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+/* Tabuleiro tipo mapa tático de papel pergaminho */
+[data-theme="ww2"] .board {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(92, 74, 38, 0.08) 0px,
+      rgba(92, 74, 38, 0.08) 1px,
+      transparent 1px,
+      transparent 24px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(92, 74, 38, 0.08) 0px,
+      rgba(92, 74, 38, 0.08) 1px,
+      transparent 1px,
+      transparent 24px
+    ),
+    #d8cda8;
+  box-shadow: inset 0 0 28px rgba(54, 42, 18, 0.35), inset 0 0 0 2px #5e5032;
+}
+
+[data-theme="ww2"] .cell {
+  border-radius: 0;
+  border-color: rgba(112, 95, 62, 0.72);
+  box-shadow: inset 0 0 6px rgba(68, 54, 24, 0.1);
+}
+
+[data-theme="ww2"] .cell.safe-cell {
+  border-style: dashed;
+  border-color: #6b5320;
+  box-shadow: inset 0 0 10px rgba(107, 83, 32, 0.28);
+}
+
+/* Bases Militares: Trincheiras / Bunkers de Comando */
+[data-theme="ww2"] .yard {
+  border: 2px solid #2b271a;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.38);
+}
+
+[data-theme="ww2"] .yard-inner {
+  border-radius: 6px;
+  border: 2px dashed rgba(45, 38, 22, 0.58);
+  padding: 13%;
+}
+
+[data-theme="ww2"] .yard-slot {
+  border-radius: 6px;
+  border-width: 2.5px;
+  box-shadow: inset 0 2px 6px rgba(24, 20, 12, 0.32);
+}
+
+[data-theme="ww2"] .yard-label {
+  border-radius: 3px;
+  background: rgba(24, 21, 12, 0.78);
+  border: 1px solid rgba(200, 157, 70, 0.65);
+  letter-spacing: 0.08em;
+}
+
+[data-theme="ww2"] .center-badge {
+  border-radius: 6px;
+  border: 2px solid #c89d46;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+}
+
+/* Laterais 3D de aço escovado com friso de latão */
+[data-theme="ww2"] .slab-front {
+  border-top: 2px solid rgba(200, 157, 70, 0.55);
+  border-bottom: 3px solid #16140c;
+}
+
+/* --- PINOS 3D GUERRA MUNDIAL: Tanque de Guerra 3D --- */
+/* Gira suavemente para apontar na direção da próxima casa */
+[data-theme="ww2"] .piece-stand {
+  transform: rotateZ(var(--piece-angle, 0deg));
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="ww2"] .piece-shadow {
+  width: 122%;
+  height: 94%;
+  left: -11%;
+  top: 3%;
+  border-radius: 22%;
+  transform: translateZ(0.5px) rotateZ(var(--piece-angle, 0deg));
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.24) 65%, transparent 82%);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+}
+
+/* Anéis viram chassi com esteiras laterais + casco blindado retangular */
+[data-theme="ww2"] .pawn-ring {
+  border-radius: 16%;
+  background: linear-gradient(145deg, var(--pc-light) 0%, var(--pc) 48%, var(--pc-dark) 100%);
+  box-shadow: inset 0 1px 2px rgba(255, 245, 210, 0.28), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Esteiras escuras com ranhuras */
+[data-theme="ww2"] .pawn-ring.ring-1 {
+  width: 118%;
+  height: 92%;
+  border-radius: 18%;
+  border: 2px solid #1a1811;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #1e1d16 0px,
+      #1e1d16 4px,
+      #3a382c 4px,
+      #3a382c 6px
+    );
+  transform: translate(-50%, -50%) translateZ(2px);
+}
+
+[data-theme="ww2"] .pawn-ring.ring-2 {
+  width: 116%;
+  height: 88%;
+  border-radius: 16%;
+  border: 1px solid #2b291d;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #25241b 0px,
+      #25241b 4px,
+      #424033 4px,
+      #424033 6px
+    );
+  transform: translate(-50%, -50%) translateZ(6px);
+}
+
+/* Casco principal blindado colorido por esquadrão */
+[data-theme="ww2"] .pawn-ring.ring-3 {
+  width: 108%;
+  height: 66%;
+  border-radius: 14%;
+  border: 1.5px solid rgba(0, 0, 0, 0.45);
+  transform: translate(-50%, -50%) translateZ(9px);
+}
+
+[data-theme="ww2"] .pawn-ring.ring-4 {
+  width: 102%;
+  height: 60%;
+  border-radius: 14%;
+  border: 1px solid rgba(255, 240, 196, 0.25);
+  transform: translate(-50%, -50%) translateZ(12px);
+}
+
+[data-theme="ww2"] .pawn-ring.ring-5,
+[data-theme="ww2"] .pawn-ring.ring-6 {
+  display: none;
+}
+
+/* Laterais verticais baixas e maciças do casco blindado */
+[data-theme="ww2"] .pawn-fin {
+  height: 11px;
+  width: 104%;
+  clip-path: polygon(8% 0%, 92% 0%, 100% 100%, 0% 100%);
+  background: linear-gradient(180deg, var(--pc) 0%, var(--pc-dark) 72%, #1d1b12 100%);
+  border-bottom: 2px solid #18170f;
+}
+
+[data-theme="ww2"] .pawn-fin.fin-b {
+  width: 72%;
+  height: 10px;
+}
+
+/* Torre giratória + CANHÃO saliente */
+[data-theme="ww2"] .pawn-sphere {
+  transform: translate(-56%, -50%) translateZ(17px);
+  width: 62%;
+  height: 54%;
+}
+
+[data-theme="ww2"] .sphere-slice {
+  border-radius: 26%;
+  background: linear-gradient(145deg, var(--pc-light) 0%, var(--pc) 48%, var(--pc-dark) 100%);
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="ww2"] .sphere-slice.slice-1 {
+  width: 104%;
+  height: 104%;
+  transform: translate(-50%, -50%) translateZ(-3px);
+  border: 1.5px solid #2b271a;
+}
+
+[data-theme="ww2"] .sphere-slice.slice-2 {
+  width: 98%;
+  height: 98%;
+  transform: translate(-50%, -50%) translateZ(1px);
+  border: 1.5px solid #e2be68;
+}
+
+/* Canhão do tanque saindo da torre */
+[data-theme="ww2"] .sphere-slice.slice-2::after {
+  content: "";
+  position: absolute;
+  left: 78%;
+  top: 50%;
+  width: 108%;
+  height: 30%;
+  transform: translateY(-50%);
+  border-radius: 2px 3px 3px 2px;
+  background: linear-gradient(180deg, #5c5844 0%, #2b291d 55%, #17160f 100%);
+  border: 1px solid #16140c;
+  box-shadow: inset 0 1px 1px rgba(255, 240, 200, 0.35), 2px 3px 5px rgba(0, 0, 0, 0.45);
+}
+
+/* Escotilha / tampa superior da torre */
+[data-theme="ww2"] .sphere-slice.slice-3 {
+  width: 48%;
+  height: 54%;
+  border-radius: 50%;
+  transform: translate(-58%, -50%) translateZ(5px);
+  background: linear-gradient(145deg, #e2be68 0%, #9b7a32 100%);
+  border: 1.5px solid #2b271a;
+}
+
+[data-theme="ww2"] .sphere-fin {
+  width: 96%;
+  height: 9px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--pc-light) 0%, var(--pc) 45%, var(--pc-dark) 100%);
+  border: 1px solid #242116;
+}
+
+/* Oculta ícone extra para manter visual limpo de tanque de guerra */
+[data-theme="ww2"] .piece-icon {
+  display: none;
+}
+
+/* Visão 2D vista de cima: tanque bem legível (esteiras + casco + torre + canhão) */
+[data-theme="ww2"] .board-viewport:not(.is-3d) .pawn-ring.ring-1 {
+  width: 112%;
+  height: 88%;
+  border-radius: 16%;
+  border: 2px solid #1a1811;
+  background:
+    repeating-linear-gradient(90deg, #1e1d16 0px, #1e1d16 4px, #3c3a2d 4px, #3c3a2d 6px);
+}
+
+[data-theme="ww2"] .board-viewport:not(.is-3d) .pawn-sphere {
+  transform: translate(-56%, -50%);
+  width: 66%;
+  height: 56%;
+}
+
+[data-theme="ww2"] .board-viewport:not(.is-3d) .sphere-slice.slice-2 {
+  display: block;
+}

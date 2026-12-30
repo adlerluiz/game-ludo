@@ -1,0 +1,146 @@
+/* ==========================================================================
+   Tema Padrão: Clássico (Madeira Aconchegante & Cores Vibrantes)
+   Para criar um novo tema, copie este arquivo para css/themes/<id>.css,
+   altere o seletor [data-theme="<id>"] e registre em js/themes.js.
+   ========================================================================== */
+
+:root,
+[data-theme="default"] {
+  /* Tipografia */
+  --font-display: "Segoe UI", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Ambiente e painéis */
+  --bg-page: radial-gradient(circle at 20% 10%, #2f3b52 0%, #1c2434 52%, #131924 100%);
+  --bg-topbar: rgba(255, 255, 255, 0.06);
+  --border-topbar: rgba(255, 255, 255, 0.12);
+  --bg-panel: rgba(255, 255, 255, 0.08);
+  --bg-panel-solid: #1f293b;
+  --border-panel: rgba(255, 255, 255, 0.13);
+  --bg-input: rgba(15, 23, 42, 0.55);
+  --border-input: rgba(255, 255, 255, 0.18);
+
+  /* Textos */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-on-accent: #ffffff;
+
+  /* Acento da UI */
+  --accent: #f59e0b;
+  --accent-hover: #fbbf24;
+  --accent-contrast: #1e293b;
+
+  /* Moldura e superfície do tabuleiro */
+  --bg-board-frame: linear-gradient(145deg, #9a6735 0%, #6b4420 50%, #442912 100%);
+  --border-board-frame: #2b1808;
+  --shadow-board-frame: 0 24px 60px rgba(0, 0, 0, 0.52), inset 0 2px 3px rgba(255, 224, 178, 0.25);
+  --board-edge-front: linear-gradient(180deg, #5a3818 0%, #3a220d 55%, #261608 100%);
+  --board-edge-side: linear-gradient(180deg, #4b2d12 0%, #2f1b0a 60%, #1d1005 100%);
+  --board-edge-back: linear-gradient(180deg, #3c240f 0%, #241407 100%);
+  --board-ground-shadow: rgba(0, 0, 0, 0.58);
+  --bg-board: #f5efe1;
+  --bg-cell: #fffdf7;
+  --bg-cell-alt: #f7f1e3;
+  --border-cell: #d6cbb5;
+  --bg-yard-slot-frame: #ffffff;
+  --shadow-yard-inner: inset 0 2px 8px rgba(0, 0, 0, 0.14);
+
+  /* Formas */
+  --board-radius: 18px;
+  --board-inner-radius: 10px;
+  --cell-radius: 2px;
+  --piece-radius: 50%;
+  --panel-radius: 16px;
+
+  /* Centro e casas seguras */
+  --center-bg: #f5efe1;
+  --center-stroke: #dfd4be;
+  --center-badge-bg: #ffffff;
+  --center-badge-text: #3f2610;
+  --safe-star-color: #d97706;
+  --safe-bg: #fef7e0;
+
+  /* Dado */
+  --dice-bg: linear-gradient(145deg, #ffffff 0%, #f1ece1 100%);
+  --dice-border: #d4c8b0;
+  --dice-pip: #1e293b;
+  --dice-shadow: 0 10px 22px rgba(0, 0, 0, 0.35), inset 0 2px 2px #ffffff;
+
+  /* Destaque de jogadas válidas */
+  --highlight-glow: #fbbf24;
+  --highlight-ring: #ffffff;
+
+  /* Casa 1: Vermelho */
+  --p-red: #dc2626;
+  --p-red-light: #fca5a5;
+  --p-red-dark: #991b1b;
+  --p-red-yard: #dc2626;
+  --p-red-track: #ef4444;
+  --p-red-soft: rgba(220, 38, 38, 0.18);
+  --p-red-piece-text: #ffffff;
+
+  /* Casa 2: Verde */
+  --p-green: #16a34a;
+  --p-green-light: #86efac;
+  --p-green-dark: #166534;
+  --p-green-yard: #16a34a;
+  --p-green-track: #22c55e;
+  --p-green-soft: rgba(22, 163, 74, 0.18);
+  --p-green-piece-text: #ffffff;
+
+  /* Casa 3: Amarelo */
+  --p-yellow: #eab308;
+  --p-yellow-light: #fef08a;
+  --p-yellow-dark: #a16207;
+  --p-yellow-yard: #eab308;
+  --p-yellow-track: #facc15;
+  --p-yellow-soft: rgba(234, 179, 8, 0.22);
+  --p-yellow-piece-text: #422006;
+
+  /* Casa 4: Azul */
+  --p-blue: #2563eb;
+  --p-blue-light: #93c5fd;
+  --p-blue-dark: #1e40af;
+  --p-blue-yard: #2563eb;
+  --p-blue-track: #3b82f6;
+  --p-blue-soft: rgba(37, 99, 235, 0.18);
+  --p-blue-piece-text: #ffffff;
+
+  /* Textura opcional da moldura */
+  --board-frame-pattern: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 2px,
+    transparent 2px,
+    transparent 12px
+  );
+
+  /* Ambientação da mesa de jogo (substituível por tema) */
+  --env-table-bg: linear-gradient(160deg, #4b311d 0%, #311f11 45%, #1e1209 100%);
+  --env-wood-grain:
+    repeating-linear-gradient(
+      92deg,
+      rgba(255, 214, 170, 0.025) 0px,
+      rgba(255, 214, 170, 0.025) 2px,
+      transparent 2px,
+      transparent 16px
+    ),
+    repeating-linear-gradient(
+      178deg,
+      rgba(0, 0, 0, 0.14) 0px,
+      rgba(0, 0, 0, 0.02) 3px,
+      transparent 3px,
+      transparent 28px
+    );
+  --env-spotlight: radial-gradient(ellipse 68% 64% at 42% 48%, rgba(255, 210, 140, 0.24) 0%, rgba(245, 176, 86, 0.08) 45%, transparent 74%);
+  --env-vignette: radial-gradient(ellipse at 46% 50%, transparent 48%, rgba(10, 5, 2, 0.68) 100%);
+  --env-particle-color: rgba(255, 232, 184, 0.55);
+  --env-props-opacity: 0.92;
+  --env-coaster-bg: #24160b;
+  --env-coaster-ring: #6b4526;
+  --env-mug-bg: linear-gradient(145deg, #f3ece0 0%, #cfc1ab 100%);
+  --env-mug-liquid: radial-gradient(circle at 40% 35%, #5b3720 0%, #2b160a 75%);
+  --env-leaf-color: #2f5a38;
+  --env-leaf-light: #497e4f;
+}

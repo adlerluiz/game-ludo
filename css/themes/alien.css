@@ -1,0 +1,381 @@
+/* ==========================================================================
+   Tema: Alienígena (Estação Espacial & Bioluminescência)
+   ========================================================================== */
+
+[data-theme="alien"] {
+  /* Tipografia */
+  --font-display: "Segoe UI", "Orbitron", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Ambiente e painéis */
+  --bg-page: radial-gradient(circle at 22% 14%, #0f1b38 0%, #070b18 55%, #03050c 100%);
+  --bg-topbar: rgba(6, 182, 212, 0.08);
+  --border-topbar: rgba(34, 211, 238, 0.28);
+  --bg-panel: rgba(8, 16, 36, 0.72);
+  --bg-panel-solid: #0a1226;
+  --border-panel: rgba(34, 211, 238, 0.25);
+  --bg-input: rgba(3, 8, 22, 0.76);
+  --border-input: rgba(34, 211, 238, 0.3);
+
+  /* Textos */
+  --text-primary: #ecfeff;
+  --text-secondary: #a5f3fc;
+  --text-muted: #67e8f9;
+  --text-on-accent: #02131d;
+
+  /* Acento da UI */
+  --accent: #22d3ee;
+  --accent-hover: #67e8f9;
+  --accent-contrast: #02131d;
+
+  /* Moldura e superfície do tabuleiro 3D */
+  --bg-board-frame: linear-gradient(145deg, #1b2847 0%, #0e172c 52%, #091020 100%);
+  --border-board-frame: #22d3ee;
+  --shadow-board-frame: 0 26px 68px rgba(0, 0, 0, 0.78), 0 0 36px rgba(34, 211, 238, 0.24), inset 0 1px 4px rgba(103, 232, 249, 0.45);
+  --board-edge-front: linear-gradient(180deg, #152544 0%, #0a152a 55%, #061020 100%);
+  --board-edge-side: linear-gradient(180deg, #12203b 0%, #081224 65%, #050c19 100%);
+  --board-edge-back: linear-gradient(180deg, #0d1a31 0%, #050c18 100%);
+  --board-ground-shadow: rgba(6, 182, 212, 0.32);
+  --bg-board: #0b1428;
+  --bg-cell: #111f3d;
+  --bg-cell-alt: #0f1b36;
+  --border-cell: #254173;
+  --bg-yard-slot-frame: #091224;
+  --shadow-yard-inner: inset 0 2px 12px rgba(0, 0, 0, 0.72), 0 0 12px rgba(34, 211, 238, 0.16);
+
+  /* Formas */
+  --board-radius: 20px;
+  --board-inner-radius: 12px;
+  --cell-radius: 3px;
+  --piece-radius: 50%;
+  --panel-radius: 16px;
+
+  /* Centro e casas seguras */
+  --center-bg: #081122;
+  --center-stroke: #38bdf8;
+  --center-badge-bg: #0b1933;
+  --center-badge-text: #67e8f9;
+  --safe-star-color: #22d3ee;
+  --safe-bg: #132a4f;
+
+  /* Dado */
+  --dice-bg: linear-gradient(145deg, #0f2544 0%, #071326 100%);
+  --dice-border: #22d3ee;
+  --dice-pip: #67e8f9;
+  --dice-shadow: 0 0 18px rgba(34, 211, 238, 0.35), inset 0 2px 4px rgba(103, 232, 249, 0.25);
+
+  /* Destaque de jogadas válidas */
+  --highlight-glow: #4ade80;
+  --highlight-ring: #ecfeff;
+
+  /* Facção 1: Xenomorfo (Magenta/Crimson Plasma) */
+  --p-red: #f43f5e;
+  --p-red-light: #fda4af;
+  --p-red-dark: #9f1239;
+  --p-red-yard: #be123c;
+  --p-red-track: #e11d48;
+  --p-red-soft: rgba(244, 63, 94, 0.24);
+  --p-red-piece-text: #ffffff;
+
+  /* Facção 2: Reptiliano (Verde Bio-Ácido) */
+  --p-green: #22c55e;
+  --p-green-light: #86efac;
+  --p-green-dark: #14532d;
+  --p-green-yard: #15803d;
+  --p-green-track: #22c55e;
+  --p-green-soft: rgba(34, 197, 94, 0.24);
+  --p-green-piece-text: #052e16;
+
+  /* Facção 3: Solaris (Energia Âmbar) */
+  --p-yellow: #facc15;
+  --p-yellow-light: #fef08a;
+  --p-yellow-dark: #a16207;
+  --p-yellow-yard: #ca8a04;
+  --p-yellow-track: #eab308;
+  --p-yellow-soft: rgba(250, 204, 21, 0.25);
+  --p-yellow-piece-text: #1c1917;
+
+  /* Facção 4: Nebulosa (Ciano Quântico) */
+  --p-blue: #06b6d4;
+  --p-blue-light: #67e8f9;
+  --p-blue-dark: #155e75;
+  --p-blue-yard: #0891b2;
+  --p-blue-track: #06b6d4;
+  --p-blue-soft: rgba(6, 182, 212, 0.26);
+  --p-blue-piece-text: #042f2e;
+
+  /* Textura sci-fi da moldura */
+  --board-frame-pattern: repeating-linear-gradient(
+    -45deg,
+    rgba(34, 211, 238, 0.08) 0px,
+    rgba(34, 211, 238, 0.08) 2px,
+    transparent 2px,
+    transparent 16px
+  );
+
+  /* Ambientação cósmica / nave alienígena */
+  --env-table-bg:
+    radial-gradient(circle at 14% 22%, rgba(34, 197, 94, 0.16) 0%, transparent 40%),
+    radial-gradient(circle at 82% 76%, rgba(168, 85, 247, 0.2) 0%, transparent 42%),
+    radial-gradient(circle at 50% 45%, #0e1d3b 0%, #050a17 65%, #02040a 100%);
+  --env-wood-grain:
+    linear-gradient(rgba(34, 211, 238, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.055) 1px, transparent 1px);
+  --env-spotlight: radial-gradient(ellipse 64% 60% at 42% 48%, rgba(34, 211, 238, 0.22) 0%, rgba(168, 85, 247, 0.1) 42%, transparent 74%);
+  --env-vignette: radial-gradient(ellipse at 45% 50%, transparent 42%, rgba(1, 3, 10, 0.82) 100%);
+  --env-particle-color: rgba(103, 232, 249, 0.82);
+  --env-props-opacity: 0.9;
+  --env-coaster-bg: #071326;
+  --env-coaster-ring: #22d3ee;
+  --env-mug-bg: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+  --env-mug-liquid: radial-gradient(circle at 42% 38%, #4ade80 0%, #059669 52%, #022c22 92%);
+  --env-leaf-color: #164e63;
+  --env-leaf-light: #22d3ee;
+}
+
+/* Ajustes finos da grade e adereços para o tema Alienígena */
+[data-theme="alien"] .env-grain {
+  background-size: 46px 46px;
+}
+
+[data-theme="alien"] .mug-rim {
+  background: #0f172a;
+  box-shadow: inset 0 0 12px rgba(74, 222, 128, 0.45);
+}
+
+[data-theme="alien"] .mug-handle {
+  border-color: #38bdf8;
+}
+
+[data-theme="alien"] .mug-steam {
+  background: radial-gradient(circle, rgba(74, 222, 128, 0.48) 0%, transparent 72%);
+}
+
+/* ==========================================================================
+   TRANSFORMAÇÃO COMPLETA DO TABULEIRO E DOS PINOS 3D — ALIENS
+   ========================================================================== */
+
+/* Moldura sci-fi chanfrada com cantos luminosos */
+[data-theme="alien"] .board-frame {
+  border-radius: 26px;
+  border-width: 2.5px;
+  border-color: rgba(34, 211, 238, 0.72);
+  box-shadow:
+    0 30px 75px rgba(0, 0, 0, 0.85),
+    0 0 42px rgba(34, 211, 238, 0.34),
+    inset 0 0 22px rgba(34, 211, 238, 0.16);
+}
+
+/* Superfície da trilha com circuitos sutis */
+[data-theme="alien"] .board {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.12) 0%, transparent 60%),
+    #071022;
+  box-shadow: inset 0 0 0 2px rgba(34, 211, 238, 0.45), 0 0 24px rgba(34, 211, 238, 0.14);
+}
+
+[data-theme="alien"] .cell {
+  border-radius: 4px;
+  border-color: rgba(56, 189, 248, 0.35);
+  box-shadow: inset 0 0 8px rgba(34, 211, 238, 0.08);
+}
+
+[data-theme="alien"] .cell.safe-cell {
+  box-shadow: inset 0 0 12px rgba(34, 211, 238, 0.32), 0 0 6px rgba(34, 211, 238, 0.18);
+}
+
+/* Bases Alienígenas: Baias de Acoplamento Sci-Fi */
+[data-theme="alien"] .yard {
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.55), inset 0 0 22px rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="alien"] .yard-inner {
+  border-radius: 12%;
+  clip-path: polygon(10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%, 0% 10%);
+  border: 1.5px solid rgba(103, 232, 249, 0.45);
+}
+
+[data-theme="alien"] .yard-slot {
+  border-radius: 18%;
+  transform: rotate(45deg) scale(0.86);
+  border-width: 2px;
+  box-shadow: 0 0 12px currentColor, inset 0 0 10px rgba(0, 0, 0, 0.65);
+}
+
+[data-theme="alien"] .center-badge {
+  border: 2px solid #22d3ee;
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.72), inset 0 0 10px rgba(34, 211, 238, 0.4);
+}
+
+/* Laterais 3D neon */
+[data-theme="alien"] .slab-front {
+  border-bottom: 3px solid #22d3ee;
+  box-shadow: 0 6px 22px rgba(34, 211, 238, 0.35), inset 0 2px 6px rgba(103, 232, 249, 0.25);
+}
+
+/* --- PINOS 3D ALIENS: OVNI / Disco Voador 3D Flutuante --- */
+[data-theme="alien"] .piece-shadow {
+  width: 112%;
+  height: 112%;
+  left: -6%;
+  top: -6%;
+  background: radial-gradient(circle, var(--pc) 0%, rgba(34, 211, 238, 0.38) 42%, transparent 74%);
+  opacity: 0.72;
+  filter: blur(2px);
+}
+
+/* Flutuação suave contínua dos discos voadores */
+[data-theme="alien"] .piece:not(.piece-hopping):not(.piece-movable) .piece-pawn3d {
+  animation: ufoHover 2.8s ease-in-out infinite;
+}
+
+@keyframes ufoHover {
+  0%, 100% { transform: translateZ(0px); }
+  50% { transform: translateZ(5px); }
+}
+
+/* Anéis viram o disco metálico largo com luzes neon na borda */
+[data-theme="alien"] .pawn-ring {
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #94a3b8 0%, #334155 48%, #0f172a 100%);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.45), inset 0 -2px 4px rgba(0, 0, 0, 0.65);
+}
+
+/* Propulsor inferior brilhante */
+[data-theme="alien"] .pawn-ring.ring-1 {
+  width: 52%;
+  height: 52%;
+  border: none;
+  background: radial-gradient(circle, #ffffff 0%, var(--pc-light) 35%, var(--pc) 75%, transparent 100%);
+  box-shadow: 0 0 14px var(--pc);
+  transform: translate(-50%, -50%) translateZ(10px);
+}
+
+/* Barriga inferior do disco voador */
+[data-theme="alien"] .pawn-ring.ring-2 {
+  width: 116%;
+  height: 116%;
+  border: 1.5px solid #0f172a;
+  background: radial-gradient(circle at 50% 45%, #475569 0%, #1e293b 62%, #0b1120 100%);
+  transform: translate(-50%, -50%) translateZ(14px);
+}
+
+/* Anel externo de luzes neon da nave (cor da facção) */
+[data-theme="alien"] .pawn-ring.ring-3 {
+  width: 126%;
+  height: 126%;
+  border: 2px solid var(--pc-light);
+  background: repeating-conic-gradient(
+    from 0deg,
+    var(--pc) 0deg 18deg,
+    #1e293b 18deg 45deg
+  );
+  box-shadow: 0 0 12px var(--pc), inset 0 0 6px rgba(255, 255, 255, 0.4);
+  transform: translate(-50%, -50%) translateZ(16px);
+}
+
+/* Casco superior metálico do disco voador */
+[data-theme="alien"] .pawn-ring.ring-4 {
+  width: 108%;
+  height: 108%;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: radial-gradient(circle at 34% 28%, #cbd5e1 0%, #64748b 42%, #1e293b 86%);
+  transform: translate(-50%, -50%) translateZ(19px);
+}
+
+[data-theme="alien"] .pawn-ring.ring-5,
+[data-theme="alien"] .pawn-ring.ring-6 {
+  display: none;
+}
+
+/* Perfil lateral largo do disco voador em ângulos baixos 3D */
+[data-theme="alien"] .pawn-fin {
+  height: 8px;
+  width: 122%;
+  clip-path: polygon(16% 0%, 84% 0%, 100% 52%, 82% 100%, 18% 100%, 0% 52%);
+  background: linear-gradient(180deg, #94a3b8 0%, var(--pc) 50%, #0f172a 100%);
+  box-shadow: 0 0 8px var(--pc);
+}
+
+[data-theme="alien"] .pawn-fin.fin-a {
+  transform: translate(-50%, -100%) translateZ(12px) rotateX(-90deg);
+}
+
+[data-theme="alien"] .pawn-fin.fin-b {
+  transform: translate(-50%, -100%) translateZ(12px) rotateZ(90deg) rotateX(-90deg);
+}
+
+/* Cúpula de vidro brilhante no topo do OVNI */
+[data-theme="alien"] .pawn-sphere {
+  transform: translate(-50%, -50%) translateZ(23px);
+  width: 60%;
+  height: 60%;
+}
+
+[data-theme="alien"] .sphere-slice {
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 24%, #ffffff 0%, var(--pc-light) 30%, var(--pc) 72%, var(--pc-dark) 100%);
+  box-shadow: 0 0 12px var(--pc), inset 0 -2px 4px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="alien"] .sphere-slice.slice-1 {
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%) translateZ(-2px);
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+}
+
+[data-theme="alien"] .sphere-slice.slice-2 {
+  width: 82%;
+  height: 82%;
+  transform: translate(-50%, -50%) translateZ(2px);
+  border: none;
+}
+
+[data-theme="alien"] .sphere-slice.slice-2::before,
+[data-theme="alien"] .sphere-slice.slice-2::after,
+[data-theme="alien"] .sphere-fin.sfin-a::before,
+[data-theme="alien"] .sphere-fin.sfin-a::after {
+  content: none;
+}
+
+[data-theme="alien"] .sphere-slice.slice-3 {
+  width: 52%;
+  height: 52%;
+  transform: translate(-50%, -50%) translateZ(5px);
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, var(--pc-light) 65%, transparent 100%);
+}
+
+[data-theme="alien"] .sphere-fin {
+  width: 96%;
+  height: 76%;
+  border-radius: 50% 50% 24% 24%;
+  background: radial-gradient(circle at 35% 24%, #ffffff 0%, var(--pc-light) 32%, var(--pc) 74%, var(--pc-dark) 100%);
+  box-shadow: 0 0 8px var(--pc);
+}
+
+/* Oculta o emoji para deixar a silhueta 3D do OVNI bem limpa */
+[data-theme="alien"] .piece-icon {
+  display: none;
+}
+
+/* Visão 2D de cima: disco voador metálico com luzes e cúpula brilhante */
+[data-theme="alien"] .board-viewport:not(.is-3d) .pawn-ring.ring-1 {
+  width: 112%;
+  height: 112%;
+  border-radius: 50%;
+  border: 2.5px solid var(--pc-light);
+  background: repeating-conic-gradient(from 0deg, var(--pc) 0deg 18deg, #1e293b 18deg 45deg);
+  box-shadow: 0 0 10px var(--pc), inset 0 0 6px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="alien"] .board-viewport:not(.is-3d) .pawn-sphere {
+  width: 58%;
+  height: 58%;
+  transform: translate(-50%, -50%);
+}
+
+[data-theme="alien"] .board-viewport:not(.is-3d) .sphere-slice.slice-2 {
+  display: block;
+}
